@@ -99,11 +99,7 @@ async function logout() {
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>
-        사진 한국관광공사(공공누리 제1·3유형)·팀 수집 자료 · 날씨 기상청 · 장소 자료
-        한국문화정보원·한국관광공사·식품안전나라·서울시
-      </p>
-      <p>동반 규정은 자료 작성일 기준이에요. 방문 전에 장소에 한 번 더 확인해 주세요.</p>
+      <p>동반 규정은 바뀔 수 있어요. 방문 전에 장소에 한 번 더 확인해 주세요.</p>
     </div>
   </footer>
   <div class="sr-only" role="status" aria-live="polite">{{ announcement }}</div>

@@ -1,6 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import StatusBadge from './common/StatusBadge.vue'
+import { ref, watch } from 'vue'
 import PlaceInfo from './common/PlaceInfo.vue'
 import PlacePhoto from './common/PlacePhoto.vue'
 import KindTile from './common/KindTile.vue'
@@ -19,19 +18,6 @@ const props = defineProps({
 })
 // hover: 이 줄에 커서나 포커스가 있는 동안 같은 장소를 지도에서 띄운다.
 defineEmits(['alternatives', 'select', 'hover'])
-const parts = {
-  preference: '선호',
-  distance: '거리',
-  info: '정보',
-  weather: '날씨',
-  review: '후기',
-}
-const scoreParts = computed(() =>
-  Object.entries(props.item.score_detail ?? {})
-    .filter(([, v]) => v != null)
-    .map(([k, v]) => parts[k] + ' ' + Math.round(v * 100) + '%')
-    .join(' · '),
-)
 const animated = () => props.editable && motionAllowed()
 const content = ref(null)
 const heldHeight = ref('')
@@ -83,23 +69,17 @@ function releaseHeight() {
           >
             <div :key="item.place.id" class="slot-place">
               <PlacePhoto :place="item.place" size="sm" :fallback="false" tilt />
-              <div class="place-title">
-                <h3>
-                  <RouterLink
-                    :to="{
-                      path: '/places/' + item.place.id,
-                      query: { date: day, time: item.time, area: item.area },
-                    }"
-                    >{{ item.place.name }}</RouterLink
-                  >
-                </h3>
-                <StatusBadge :status="item.status" :check="item.check" />
-              </div>
-              <PlaceInfo :place="item.place" :check="item.check"
-                ><template v-if="item.area !== 'any'">
-                  · 필수 구역 {{ areas[item.area] }}</template
-                ></PlaceInfo
-              >
+              <h3>
+                <RouterLink
+                  :to="{
+                    path: '/places/' + item.place.id,
+                    query: { date: day, time: item.time, area: item.area },
+                  }"
+                  >{{ item.place.name }}</RouterLink
+                >
+              </h3>
+              <PlaceInfo :place="item.place" :check="item.check" />
+              <p v-if="item.area !== 'any'" class="fine">필수 구역 {{ areas[item.area] }}</p>
               <p v-if="previousName" class="previous-place fine" :title="previousName">
                 이전: {{ previousName }}
               </p>
@@ -107,17 +87,8 @@ function releaseHeight() {
           </Transition>
           <slot />
         </div>
-        <div class="slot-foot">
-          <details class="morph">
-            <summary>
-              {{ editable ? '저장 당시' : '추천' }} {{ item.score }}점 · 근거 보기
-              <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m5 9 7 7 7-7" />
-              </svg>
-            </summary>
-            <p class="fine">{{ scoreParts }} <br />각 항목을 가중치에 따라 100점으로 환산했어요.</p>
-          </details>
-          <div v-if="editable" class="actions">
+        <div v-if="editable" class="slot-foot">
+          <div class="actions">
             <slot name="undo" />
             <button
               :id="'show-options-' + item.order"

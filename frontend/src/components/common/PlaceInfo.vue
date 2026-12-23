@@ -1,23 +1,18 @@
 <script setup>
 import { computed } from 'vue'
-import { areaText, sourceParts } from '@/utils/place'
+import { areaText } from '@/utils/place'
 const props = defineProps({
   place: Object,
   check: Object,
 })
-const reason = computed(() => {
-  const texts = props.check?.reasons?.map((item) => item.text).join(' ')
-  return [areaText(props.place, props.check), texts || '자료 기준으로 방문 가능한 시간이에요.']
-    .filter(Boolean)
-    .join(' · ')
+// 동반 구역과 확인할 점을 쓴다. 영업시간을 확인해 달라는 안내는 화면에 두지 않는다.
+const info = computed(() => {
+  const notes = (props.check?.reasons ?? [])
+    .filter(({ code }) => code !== 'UNKNOWN_HOURS')
+    .map(({ text }) => text)
+  return [areaText(props.place, props.check), notes.join(' ')].filter(Boolean).join(' · ')
 })
-const source = computed(() => sourceParts(props.place))
 </script>
 <template>
-  <p class="reason">{{ reason }}</p>
-  <p class="fine">
-    <span
-      ><slot name="lead" />{{ source[0] }} · <span class="unbroken">{{ source[1] }}</span></span
-    ><slot />
-  </p>
+  <p v-if="info" class="reason">{{ info }}</p>
 </template>

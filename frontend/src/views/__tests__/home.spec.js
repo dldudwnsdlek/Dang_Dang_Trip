@@ -167,9 +167,8 @@ it('추천 결과는 댕댕 코스와 같은 시간표로 놓고 목록에서 �
   await flushPromises()
   const result = wrapper.get('.home-result')
   expect(result.get('.home-result-head p').text()).toBe('12월 23일 수요일 · 경기 전체 · 반경 1km')
-  expect(result.get('.plan-reason').text()).toBe(
-    'AI 추천 카페는 보정동카페거리에서 직선 458m 안에 있어요.',
-  )
+  expect(result.text()).not.toContain(plan.reason)
+  expect(result.text()).not.toMatch(/AI 추천|점수|근거/)
   expect(result.findAll('ol.route.fresh > li h3').map((el) => el.text())).toEqual([
     '보정동카페거리',
     '아트 카페',
@@ -183,7 +182,7 @@ it('추천 결과는 댕댕 코스와 같은 시간표로 놓고 목록에서 �
   expect(result.text()).not.toContain('2026-12-23')
 })
 
-it('일정은 기다리던 칸과 같은 자리에 놓이고 안내·이유·예보는 그 아래에 이어진다', async () => {
+it('일정은 기다리던 칸과 같은 자리에 놓이고 안내·예보는 그 아래에 이어진다', async () => {
   vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
   let answer
   const reply = http.defaults.adapter
@@ -203,12 +202,7 @@ it('일정은 기다리던 칸과 같은 자리에 놓이고 안내·이유·예
   const notice = { code: 'NO_RESTAURANT', text: '조건에 맞는 식당이 없어요.' }
   answer({ status: 200, data: { ...plan, notices: [notice] } })
   await flushPromises()
-  expect(parts().map((el) => el.className)).toEqual([
-    'route fresh',
-    'warn',
-    'plan-reason',
-    'forecast',
-  ])
+  expect(parts().map((el) => el.className)).toEqual(['route fresh', 'warn', 'forecast'])
   // 요청 문장에서 날짜와 지역을 알아들었으면 서버가 정한 값으로 바뀐다.
   expect(wrapper.get('.home-result-head p').text()).toBe('12월 23일 수요일 · 경기 전체 · 반경 1km')
 })
@@ -248,41 +242,6 @@ it('기다리는 칸이 뜨면 결과 자리로 내려가고, 실패하면 안�
   expect(moves.slice(2)).toEqual([['home-result-title', { block: 'start', behavior: 'auto' }]])
   vi.unstubAllGlobals()
   delete Element.prototype.scrollIntoView
-})
-
-it('넓은 화면에는 산책 장면을, 좁은 화면과 그림을 못 불러온 때에는 사진을 보여 준다', async () => {
-  const loads = []
-  vi.stubGlobal(
-    'Image',
-    class {
-      decode = () => new Promise((resolve, reject) => loads.push({ resolve, reject }))
-    },
-  )
-  const screen = new EventTarget()
-  vi.stubGlobal('matchMedia', () => screen)
-  const show = async (wide) => {
-    screen.matches = wide
-    screen.dispatchEvent(new Event('change'))
-    await flushPromises()
-  }
-  const seen = () => [
-    wrapper.findAll('.walk-group').length,
-    wrapper.findAll('.hero-scene picture').length,
-  ]
-  expect(seen()).toEqual([0, 2])
-  screen.matches = true
-  await router.push('/reviews')
-  await router.push('/')
-  await flushPromises()
-  expect(seen()).toEqual([1, 0])
-  await show(false)
-  expect(seen()).toEqual([0, 2])
-  await show(true)
-  expect(seen()).toEqual([1, 0])
-  loads.at(-1).reject(new Error('그림을 읽지 못함'))
-  await flushPromises()
-  expect(seen()).toEqual([0, 2])
-  vi.unstubAllGlobals()
 })
 
 it('홈의 이동 링크에는 화살표 글자를 넣지 않는다', () => {

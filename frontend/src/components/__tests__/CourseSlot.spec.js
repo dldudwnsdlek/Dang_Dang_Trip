@@ -71,9 +71,10 @@ it('시각과 확인할 점을 한 번씩만 쓰고 사진이 없으면 사진 �
     global: { stubs: { RouterLink: RouterLinkStub } },
   })
   expect(wrapper.get('time').text()).toBe('10:00')
-  expect(wrapper.text().split('구역 미확인')).toHaveLength(2)
-  expect(wrapper.get('.badge').text()).toBe('확인 필요 · 구역 미확인')
+  expect(wrapper.text()).toContain(check.reasons[0].text)
+  expect(wrapper.text()).not.toMatch(/조건 충족|확인 필요|미확인/)
   expect(wrapper.text()).toContain('필수 구역 야외')
+  expect(wrapper.text()).not.toMatch(/85점|근거|한국문화정보원|자료 작성/)
   expect(wrapper.find('.place-photo, .kind-tile.sm').exists()).toBe(false)
   expect(wrapper.get('.kind-tile.icon').classes()).toContain('attraction')
 })

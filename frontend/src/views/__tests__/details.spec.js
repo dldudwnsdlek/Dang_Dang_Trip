@@ -136,7 +136,7 @@ it('장소 상세는 동반 구역을 한 번만 쓰고, 구역을 고르고 왔
   expect(card()).not.toContain('요청 구역')
   wrapper.unmount()
   await visit('/places/7?date=2026-12-26&time=12:00&area=indoor')
-  expect(card()).toContain('요청 구역 실내 · 자료상 동반 구역 야외')
+  expect(card()).toContain('요청 구역 실내 · 동반 구역 야외')
   expect(card().split('야외')).toHaveLength(2)
 })
 
@@ -158,14 +158,14 @@ it.each(['/reviews', '/reviews/21'])(
   },
 )
 
-it('공유 코스는 저장한 코스와 같은 시간표로 구역·주소·자료 날짜를 보여 준다', async () => {
+it('공유 코스는 저장한 코스와 같은 시간표로 구역과 주소를 보여 준다', async () => {
   await visit('/shared/token')
   expect(wrapper.get('main h2').text()).toBe('12월 26일 토요일 나들이')
   const [first, second] = wrapper.findAll('.route > li')
   expect(first.get('time').text()).toBe('10:00')
   expect(first.get('.pin').text()).toBe('1')
   expect(first.text()).toContain('야외 · 서울 성동구')
-  expect(first.text()).toContain('한국문화정보원 · 자료 작성 2022-11-30')
+  expect(wrapper.text()).not.toMatch(/한국문화정보원|한국관광공사|기상청|자료 작성|2022-11-30/)
   expect(second.get('.pin').text()).toBe('3')
   expect(second.text()).toContain('구역 미확인 · 서울특별시 성동구 서울숲길 1')
   expect(second.get('h3 a').attributes('href')).toBe('/places/8?date=2026-12-26&time=14:00')

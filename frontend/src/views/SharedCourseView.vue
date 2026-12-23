@@ -21,9 +21,8 @@ onMounted(async () => {
 })
 </script>
 <template>
-  <div class="actions between heading">
+  <div class="heading">
     <h1>공유받은 댕댕 코스</h1>
-    <span class="tag">읽기 전용</span>
   </div>
   <div v-if="error" class="note" role="alert">
     {{ error }} <RouterLink class="link" to="/">홈으로</RouterLink>
@@ -31,7 +30,7 @@ onMounted(async () => {
   <div v-else-if="plan" class="columns">
     <section class="stack">
       <h2>{{ longDate(plan.visit_date) }} 나들이</h2>
-      <p class="fine">방문 전 장소 상세에서 영업시간과 최신 동반 규정을 확인해 주세요.</p>
+      <p class="fine">방문 전 장소 상세에서 최신 동반 규정을 확인해 주세요.</p>
       <CourseStops
         v-model:selected="selected"
         v-model:hovered="hovered"

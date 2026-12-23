@@ -47,7 +47,7 @@ it('새 일정은 한국 시각으로 다음 10시를 제안한다', () => {
   expect(initialTripDate(new Date('2026-12-31T01:01:00Z'))).toBe('2027-01-01')
 })
 
-it('발표 시각이 다른 예보와 자료가 없는 시각을 구분한다', () => {
+it('출처와 발표 시각은 쓰지 않고 예보가 없는 시각을 구분한다', () => {
   const base = '2026-12-19 17:00'
   const info = { tmp: 3, pop: 80, sky: 4, pty: 1 }
   const wrapper = mount(WeatherStrip, {
@@ -66,10 +66,8 @@ it('발표 시각이 다른 예보와 자료가 없는 시각을 구분한다', 
     },
   })
   const slots = wrapper.findAll('.hours > div')
-  expect(wrapper.get('.forecast-head').text()).toContain('기상청 12월 19일 토요일 17:00 발표')
-  expect(slots[0].text()).toContain('12월 19일 토요일 11:00 발표')
+  expect(wrapper.text()).not.toMatch(/기상청|발표|12월 19일/)
   expect(slots[1].text()).toContain('예보 없음')
-  expect(slots[2].text()).not.toContain('11:00')
 })
 
 it('실내를 우선할 시각과 이유를 위에 요약하고 그 칸에만 표시한다', () => {

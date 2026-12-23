@@ -13,23 +13,21 @@ const stale = {
   text: '자료가 2년 넘게 오래됐어요. 방문 전에 확인해 주세요.',
 }
 
-it('확인할 이유를 빠짐없이 쓰고 배지에 적힌 말은 되풀이하지 않는다', () => {
+it('확인할 점을 쓰되 영업시간 안내와 출처는 쓰지 않는다', () => {
   const check = { reasons: [hours, zone, stale], badges: ['시간 미확인', '구역 미확인'] }
   const wrapper = mount(PlaceInfo, { props: { place, check } })
   const text = wrapper.text()
-  for (const reason of [hours, zone, stale]) expect(text).toContain(reason.text)
+  for (const reason of [zone, stale]) expect(text).toContain(reason.text)
+  expect(text).not.toContain('영업시간')
   expect(text).not.toContain('미확인')
-  expect(text).toContain('한국문화정보원 · 자료 작성 2022-11-30')
-  // 좁은 칸에서도 날짜가 중간에 끊기지 않고, 옆에 링크가 붙어도 출처와 날짜가 벌어지지 않는다.
-  expect(wrapper.get('.fine .unbroken').text()).toBe('자료 작성 2022-11-30')
-  expect(wrapper.get('.fine > span').text()).toBe('한국문화정보원 · 자료 작성 2022-11-30')
+  expect(text).not.toMatch(/한국문화정보원|자료 작성|2022-11-30/)
 })
 
-it('자료에 적힌 구역을 이유 앞에 쓰고 이유가 없으면 방문할 수 있는 시간임을 알린다', () => {
+it('확인할 점이 없으면 구역만 쓴다', () => {
   const wrapper = mount(PlaceInfo, {
     props: { place: { ...place, area: 'indoor' }, check: { reasons: [], badges: [] } },
   })
-  expect(wrapper.get('.reason').text()).toBe('실내 · 자료 기준으로 방문 가능한 시간이에요.')
+  expect(wrapper.get('.reason').text()).toBe('실내')
 })
 
 it('같은 이유는 몇 번째에 있어도 같은 글씨로 쓴다', () => {

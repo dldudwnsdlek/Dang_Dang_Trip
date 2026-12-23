@@ -399,13 +399,13 @@ npm run dev -- --host 127.0.0.1 --strictPort
 npm run test:unit -- --run
 ```
 
-2026년 12월 23일 macOS의 새 폴더에서 백엔드 359개, 프론트엔드 236개를 모두 통과했습니다.
+2026년 12월 23일 macOS의 새 폴더에서 백엔드 359개, 프론트엔드 228개를 모두 통과했습니다.
 
 ## 데이터와 사진 출처
 
 - 장소: 한국문화정보원, 식품의약품안전처, 서울시, 행정안전부, 한국관광공사 공공데이터와 팀 수집 자료를 함께 씁니다. [출처와 정리 방법](backend/data/README.md)
 - 날씨: 기상청 단기예보와 중기예보 · 지도: 카카오맵
-- 홈 배경: 제주 안돌오름 비밀의 숲, ⓒ한국관광콘텐츠랩-라이브스튜디오, 공공누리 제1유형([원본](https://conlab.visitkorea.or.kr/TAP/hub/photoKoreaLibrary/detail.do?contentId=eswtIa)). 산책 장면은 이 사진을 뒤집고 이어 붙인 뒤 생성형 AI(Canva)로 움직임을 더해 만들었습니다.
+- 홈 배경: 제주 안돌오름 비밀의 숲, ⓒ한국관광콘텐츠랩-라이브스튜디오, 공공누리 제1유형([원본](https://conlab.visitkorea.or.kr/TAP/hub/photoKoreaLibrary/detail.do?contentId=eswtIa)).
 
 영업시간과 동반 규정은 바뀔 수 있으니 방문 전에 장소에 확인해 주세요.
 

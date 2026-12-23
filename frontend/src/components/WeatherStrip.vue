@@ -1,7 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import WeatherIcon from '@/components/common/WeatherIcon.vue'
-import { issuedAt } from '@/utils/date'
 import { motionAllowed } from '@/utils/motion'
 import { condition, indoorReason, weatherAt } from '@/utils/weather'
 const props = defineProps({
@@ -12,7 +11,7 @@ const props = defineProps({
   place: String,
   busy: Boolean,
   animateChanges: Boolean,
-  // 홈에서는 날씨만 보여 준다. 출처와 발표 시각, 시연 안내는 댕댕 코스 화면에 적는다.
+  // 홈에서는 날씨만 보여 준다. 시연 안내는 댕댕 코스 화면에 적는다.
   plain: Boolean,
 })
 const waiting = ref(false)
@@ -64,10 +63,6 @@ const demo = computed(() => !props.plain && props.weather?.source === '시연용
   <section class="forecast" aria-label="시간대별 예보" :aria-busy="busy">
     <div class="forecast-head">
       <strong>{{ place }} {{ plain ? '날씨' : '예보' }}</strong>
-      <span v-if="weather?.available && (!plain || weather.periods)"
-        >{{ weather.source }} {{ issuedAt(weather.base) }}
-        {{ weather.delayed ? '· 최신 발표 지연' : weather.cached ? '· 저장된 예보' : '' }}</span
-      >
     </div>
     <p :class="waiting && !weather?.available ? 'fine' : 'sr-only'" role="status">
       {{ waiting ? '예보를 확인하고 있어요.' : '' }}
@@ -75,7 +70,7 @@ const demo = computed(() => !props.plain && props.weather?.source === '시연용
     <p class="fine" v-if="!busy && !weather?.available">
       {{
         weather?.reason === 'OUT_OF_RANGE'
-          ? '방문일이 기상청 예보 범위를 벗어났어요.'
+          ? '방문일이 예보 범위를 벗어났어요.'
           : '예보를 불러오지 못했어요.'
       }}
       날씨를 제외하고 추천해요.
@@ -108,9 +103,6 @@ const demo = computed(() => !props.plain && props.weather?.source === '시연용
           >
           <span class="pop">강수 {{ w.pop }}%</span>
         </div>
-        <small v-if="!plain && w?.base && w.base !== weather.base" class="hour-source">{{
-          issuedAt(w.base)
-        }}</small>
         <span v-if="!w" class="fine">예보 없음</span>
       </div>
     </div>
@@ -119,7 +111,7 @@ const demo = computed(() => !props.plain && props.weather?.source === '시연용
     </slot>
     <p v-if="demo || (alert && $slots.note)" class="fine">
       <template v-if="demo"
-        >시연용으로 설정한 날씨예요. 실제 방문 전에는 기상청 예보를 확인해 주세요.
+        >시연용으로 설정한 날씨예요. 실제 방문 전에는 예보를 확인해 주세요.
       </template>
       <slot v-if="alert" name="note" />
     </p>

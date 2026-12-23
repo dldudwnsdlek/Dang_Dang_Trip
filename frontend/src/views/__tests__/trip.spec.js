@@ -480,7 +480,7 @@ it('요청 중 홈을 떠나면 늦은 결과와 대기 타이머가 새 코스�
   expect(wrapper.find('.slot, .recommendation-slots').exists()).toBe(false)
 })
 
-it('댕댕 코스는 조건과 날짜를 한 줄로 줄이고 추천 이유와 일정을 이어서 보여 준다', async () => {
+it('댕댕 코스는 조건과 날짜를 한 줄로 줄이고 추천 이유와 예보 출처 없이 일정을 보여 준다', async () => {
   const { reply } = await startRecommendation('/courses/new')
   await wrapper.get('input[type=radio]').setValue(true)
   const visit_date = wrapper.get('input[type=radio]').element.value
@@ -500,15 +500,10 @@ it('댕댕 코스는 조건과 날짜를 한 줄로 줄이고 추천 이유와 �
   const { longDate } = await import('@/utils/date')
   const bar = wrapper.get('details.plan-bar')
   expect(bar.element.open).toBe(false)
-  expect(bar.get('summary').text()).toMatch(/수도권 전체 · 반경 1km.*미리 보기.*조건 수정$/s)
+  expect(bar.get('summary').text()).toMatch(/수도권 전체 · 반경 1km.*조건 수정$/s)
   expect(bar.get('summary strong').text()).toBe(longDate(visit_date))
   expect(bar.find('form.trip').exists()).toBe(true)
-  expect(wrapper.get('.forecast-head').text()).toContain(
-    `기상청 ${longDate(visit_date)} 08:00 발표`,
-  )
-  expect(wrapper.get('.plan-reason').text()).toBe(
-    'AI 추천 식당은 느티공원에서 직선 320m 안에 있어요.',
-  )
+  expect(wrapper.get('main').text()).not.toMatch(/기상청|발표|AI 추천|직선 320m|근거 보기/)
   expect(wrapper.findAll('ol.route > li h3').map((el) => el.text())).toEqual(['느티공원'])
   expect(wrapper.get('main').text()).not.toContain(visit_date)
   // 날짜는 일정 줄에 있으므로 기본 이름에는 다른 형식으로 되풀이하지 않는다.
@@ -606,11 +601,11 @@ it('토스트는 처음부터 있는 알림 영역을 비운 뒤 같은 문구�
     observer.disconnect()
   }
 })
-it('지도 키가 없어도 목록과 자료 출처가 남는다', async () => {
+it('지도 키가 없어도 목록이 남고 자료 출처는 쓰지 않는다', async () => {
   vi.stubEnv('VITE_KAKAO_JS_KEY', '')
   await visit('/places?q=느티')
   expect(wrapper.text()).toContain('느티공원')
-  expect(wrapper.text()).toContain('한국문화정보원')
+  expect(wrapper.text()).not.toContain('한국문화정보원')
   vi.unstubAllEnvs()
 })
 it('가입 양식은 로그인 후 돌아갈 주소를 보존한다', async () => {
@@ -881,7 +876,7 @@ it('시연 예보와 교체 실패를 구분하고 원래 장소를 유지한다
   }
   await router.push('/courses/42')
   await flushPromises()
-  await vi.waitFor(() => expect(wrapper.text()).toContain('시연용 예보'))
+  await vi.waitFor(() => expect(wrapper.text()).toContain('시연용으로 설정한 날씨'))
   expect(wrapper.text()).toContain('80%')
   await wrapper.get('input[name=editMessage]').setValue('카페만 실내로')
   await wrapper.get('form.ai-edit').trigger('submit')
@@ -1070,7 +1065,6 @@ it('비회원은 공유 코스에서 시간과 장소만 확인하고 편집할 
   await visit('/shared/' + token)
   expect(wrapper.text()).toContain('느티공원')
   expect(wrapper.text()).toContain('10:00')
-  expect(wrapper.text()).toContain('읽기 전용')
   expect(wrapper.text()).not.toContain('이름 수정')
   expect(wrapper.text()).not.toContain('다른 곳 보기')
 })

@@ -1,7 +1,7 @@
 <script setup>
 // 읽기만 하는 일정. 공유받은 코스와 커뮤니티의 코스가 함께 쓴다.
 import { watch } from 'vue'
-import { areaText, locationOf, sourceParts } from '@/utils/place'
+import { areaText, locationOf } from '@/utils/place'
 import { kinds } from '@/utils/trip'
 import KindTile from '@/components/common/KindTile.vue'
 import PlacePhoto from '@/components/common/PlacePhoto.vue'
@@ -55,10 +55,6 @@ const detail = ({ place, time }) => ({
           </h3>
           <p class="reason">
             {{ areaText(item.place) }} · {{ item.place.road_address || locationOf(item.place) }}
-          </p>
-          <p class="fine">
-            {{ sourceParts(item.place)[0] }} ·
-            <span class="unbroken">{{ sourceParts(item.place)[1] }}</span>
           </p>
         </div>
       </article>

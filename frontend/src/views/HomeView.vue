@@ -1,5 +1,4 @@
 <script setup>
-import HomeWalk from '@/components/HomeWalk.vue'
 import RegionWeather from '@/components/RegionWeather.vue'
 import WeatherStrip from '@/components/WeatherStrip.vue'
 import RecentReviews from '@/components/reviews/RecentReviews.vue'
@@ -45,11 +44,6 @@ const rising = ref(playOnce('home-title'))
 // 첫 화면 사진은 같은 자리에 두 겹으로 놓는다. 앞 겹에는 걷는 사람과 반려견만 남겨 글자가 그 뒤로 지나간다.
 const scene = { 'home-meadow': [1600, 2400, 3200], 'home-walkers': [1600, 2400, 4200] }
 const sceneFiles = (name, widths) => widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(', ')
-// 넓은 화면에서는 사진 대신 산책하는 장면을 보여 준다. 좁은 화면과 모션 감소 설정, 그림을 못 불러온 때는 사진을 쓴다.
-const roomy = window.matchMedia?.('(width > 680px) and (prefers-reduced-motion: no-preference)')
-const walking = ref(!!roomy?.matches)
-const fitScene = () => (walking.value = roomy.matches)
-roomy?.addEventListener?.('change', fitScene)
 const places = ref([]),
   error = ref(''),
   loading = ref(false)
@@ -130,7 +124,6 @@ async function generate(place) {
   } else if (course.error) bringUp(heroForm.value?.querySelector('[role=alert]'), 'center')
 }
 onBeforeUnmount(() => {
-  roomy?.removeEventListener?.('change', fitScene)
   course.cancel()
   // 나중에 댕댕 코스 화면을 열 때 홈에서 보여 준 전환을 반복하지 않는다.
   course.newPreview = null
@@ -138,9 +131,8 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <section class="home-hero">
-    <div class="hero-scene" :class="{ walking }" aria-hidden="true">
-      <HomeWalk v-if="walking" @fail="walking = false" />
-      <picture v-for="(widths, layer) in walking ? {} : scene" :key="layer" :class="layer">
+    <div class="hero-scene" aria-hidden="true">
+      <picture v-for="(widths, layer) in scene" :key="layer" :class="layer">
         <source
           media="(max-width: 680px)"
           :srcset="sceneFiles(`${layer}-narrow`, [900, 1400, 2000])"
@@ -217,7 +209,7 @@ onBeforeUnmount(() => {
           </ol>
           <p class="plan-wait">조건을 확인하고 있어요.</p>
         </template>
-        <!-- 일정은 기다리던 칸과 같은 자리에 놓는다. 이유와 예보는 아래에 이어 아무것도 밀지 않는다. -->
+        <!-- 일정은 기다리던 칸과 같은 자리에 놓는다. 안내와 예보는 아래에 이어 아무것도 밀지 않는다. -->
         <template v-else>
           <ol class="route" :class="{ fresh: course.newPreview }">
             <CourseSlot
@@ -231,10 +223,6 @@ onBeforeUnmount(() => {
             />
           </ol>
           <p v-for="n in plan.notices" :key="n.code" class="warn">{{ n.text }}</p>
-          <p class="plan-reason">
-            <strong>{{ plan.source === 'llm' ? 'AI 추천' : '조건별 점수순 추천' }}</strong>
-            {{ plan.reason }}
-          </p>
           <WeatherStrip
             plain
             :times="plan.items.map((i) => i.time)"

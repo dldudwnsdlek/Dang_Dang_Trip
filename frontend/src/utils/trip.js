@@ -7,15 +7,6 @@ export function initialTripDate(now = new Date()) {
 }
 export const areas = { any: '상관없음', indoor: '실내', outdoor: '야외', both: '실내·야외' }
 export const kinds = { attraction: '여행지', restaurant: '식당', cafe: '카페' }
-export const sources = {
-  demo: '가상 연습 장소',
-  kcisa: '한국문화정보원',
-  team: '팀 확인',
-  team_csv: '팀 수집 자료',
-  mfds_seoul: '식품안전나라·서울시',
-  mfds_local: '식품안전나라·행정안전부',
-  kto: '한국관광공사',
-}
 export const districts = {
   서울: '강남 강동 강북 강서 관악 광진 구로 금천 노원 도봉 동대문 동작 마포 서대문 서초 성동 성북 송파 양천 영등포 용산 은평 종로 중 중랑'
     .split(' ')

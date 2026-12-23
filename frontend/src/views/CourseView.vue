@@ -1,6 +1,5 @@
 <script setup>
 import PlaceInfo from '@/components/common/PlaceInfo.vue'
-import StatusBadge from '@/components/common/StatusBadge.vue'
 import BurstDots from '@/components/common/BurstDots.vue'
 import CourseShare from '@/components/CourseShare.vue'
 import WeatherStrip from '@/components/WeatherStrip.vue'
@@ -429,7 +428,6 @@ async function swap(item, next, isUndo = false) {
           <span class="plan-area"
             >{{ regionLabel(plan.region) }} · 반경 {{ plan.radius_km }}km</span
           >
-          <span class="tag">미리 보기</span>
           <span class="plan-edit"
             >조건 수정
             <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
@@ -480,7 +478,7 @@ async function swap(item, next, isUndo = false) {
                 {{ cafeAdvice.reason }} 예보예요.
                 {{
                   cafeAdvice.item.place.area === 'outdoor'
-                    ? '자료에서 확인한 동반 구역은 야외예요.'
+                    ? '이 카페의 동반 구역은 야외예요.'
                     : '이 카페의 실내 동반 여부는 확인되지 않았어요.'
                 }}
               </p>
@@ -527,10 +525,6 @@ async function swap(item, next, isUndo = false) {
         </template>
         <template v-if="id" #note>직접 교체하기 전까지 일정은 유지돼요.</template>
       </WeatherStrip>
-      <p v-if="!id" class="plan-reason">
-        <strong>{{ plan.source === 'llm' ? 'AI 추천' : '조건별 점수순 추천' }}</strong>
-        {{ plan.reason }}
-      </p>
       <p v-for="n in plan.notices" :key="n.code" class="warn">{{ n.text }}</p>
       <ol class="route" :class="{ fresh: !id && course.newPreview }">
         <CourseSlot
@@ -615,15 +609,10 @@ async function swap(item, next, isUndo = false) {
                 선택하면 코스 반경도 {{ searchRadius }}km로 넓어져요. 되돌리기는 장소만 복원해요.
               </p>
               <div class="alternative" v-for="o in options" :key="o.place.id">
-                <div class="actions between">
-                  <strong>{{ o.place.name }}</strong>
-                  <StatusBadge :status="o.status" :check="o.check" />
-                </div>
+                <strong>{{ o.place.name }}</strong>
                 <PlaceInfo :place="o.place" :check="o.check" />
                 <div class="actions between">
-                  <span class="fine"
-                    >기준지에서 {{ distance(o.distance_m) }} · {{ o.score }}점</span
-                  >
+                  <span class="fine">기준지에서 {{ distance(o.distance_m) }}</span>
                   <button
                     class="outline"
                     :aria-label="josa(o.place.name, '로') + ' 교체'"

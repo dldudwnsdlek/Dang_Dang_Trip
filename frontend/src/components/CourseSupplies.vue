@@ -77,9 +77,7 @@ const sizeGroups = computed(() =>
         {{ profileNote || '크기를 고르면 크기별로 챙길 것도 함께 보여 드려요.' }}
       </p>
     </fieldset>
-    <p v-if="!common.length" class="fine">
-      장소 자료에 적힌 준비물이 없어요. 방문 전 규정을 확인해 주세요.
-    </p>
+    <p v-if="!common.length" class="fine">등록된 준비물이 없어요. 방문 전 규정을 확인해 주세요.</p>
     <ul class="supply-groups">
       <li v-for="g in placeGroups" :key="g.item.order" class="supply-group">
         <div class="supply-head">
@@ -118,8 +116,8 @@ const sizeGroups = computed(() =>
       </li>
     </ul>
     <p class="fine">
-      ‘규정’은 장소 자료에 적힌 준비물이고 ‘추천’은 일반 안내예요. 공공장소에서 목줄·가슴줄은 2m
-      이내로 잡아 주세요.
+      ‘규정’은 장소에서 정한 준비물이고 ‘추천’은 일반 안내예요. 공공장소에서 목줄·가슴줄은 2m 이내로
+      잡아 주세요.
     </p>
   </div>
 </template>

@@ -33,12 +33,7 @@
   --accent-ink: #0b4a85;
   --heart: #e5484d;
   --danger: #c62a2f;
-  --ok: #18794e;
-  --ok-bg: #e6f6ec;
   --check: #9a4d00;
-  --check-bg: #fff1d6;
-  --no: #5c5c5c;
-  --no-bg: #efefef;
   /* 사진이 없을 때 쓰는 종류 타일 면 */
   --tile-attraction: #ecf2ea;
   --tile-attraction-ink: #2e5233;
@@ -626,47 +621,17 @@ a.card:hover {
   border-color: var(--brand);
   box-shadow: inset 0 0 0 1px var(--brand);
 }
-.badge,
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--subtle);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-/* 이름표는 버건디 선만 두르고 판정 배지는 면을 채워 서로 구분한다. */
-.tag {
   padding: 2px 9px;
   border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
   border-radius: 8px;
-  background: none;
   color: var(--brand);
-}
-/* 판정 배지는 색·기호·글자를 함께 쓴다. */
-.badge.ok {
-  background: var(--ok-bg);
-  color: var(--ok);
-}
-.badge.ok::before {
-  content: '✓';
-}
-.badge.check {
-  background: var(--check-bg);
-  color: var(--check);
-}
-.badge.check::before {
-  content: '?';
-}
-.badge.no {
-  background: var(--no-bg);
-  color: var(--no);
-}
-.badge.no::before {
-  content: '×';
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* ───────── 사진과 종류 타일 ───────── */
@@ -681,21 +646,6 @@ a.card:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.place-photo figcaption {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  max-width: calc(100% - 20px);
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #000000a6;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .place-photo-controls {
   position: absolute;
@@ -722,9 +672,6 @@ a.card:hover {
 .place-photo-controls button[aria-disabled='true'] {
   color: var(--muted);
   cursor: default;
-}
-.place-photo-controls + figcaption {
-  max-width: calc(100% - 130px);
 }
 .kind-tile {
   display: grid;
@@ -997,43 +944,6 @@ button.pin {
 }
 .home-walkers img {
   z-index: 3;
-}
-/* 산책 장면: 이어지는 들판 한 장을 두 겹으로 흘린다. 먼 숲은 천천히, 발밑의 풀밭은 걸음만큼 흐르고
-   둘은 숲 아래 풀숲에서 섞인다. 치수는 사진 폭에 대한 비율이다. */
-.walk-field {
-  --tile: calc(var(--photo-w) * 0.916875);
-  position: absolute;
-  inset-inline: 0;
-  bottom: calc(var(--photo-w) * var(--under) * -1);
-  height: calc(var(--photo-w) * 0.4003);
-  overflow: hidden;
-}
-.walk-field.far {
-  --time: 100s;
-  mask-image: linear-gradient(transparent, #000 14%, #000 73.5%, transparent 74%);
-}
-.walk-field.near {
-  --time: 29.7s;
-  mask-image: linear-gradient(transparent 69.5%, #000 73.5%, #000 74%, transparent 98%);
-}
-.walk-field i {
-  display: block;
-  width: calc(100% + var(--tile));
-  height: 100%;
-  background: url('/images/home-walk-meadow.webp') 0 0 / var(--tile) 100% repeat-x;
-}
-.walk-group {
-  position: absolute;
-  z-index: 3;
-  bottom: calc(var(--photo-w) * -0.00355);
-  left: 3vw;
-  width: calc(var(--photo-w) * 0.2279);
-  height: auto;
-  opacity: 0;
-  transition: opacity var(--dur-3) var(--ease-out);
-}
-.walk-group.ready {
-  opacity: 1;
 }
 /* 제목 뒤에만 베이지 안개를 깔아 글자 대비를 맞추고, 걷는 무리가 있는 쪽은 그대로 보여 준다. */
 .hero-scene::before {
@@ -1897,13 +1807,6 @@ div.plan-bar .tag {
   --shadow-ask: none;
   --shadow-lift: none;
 }
-.plan-reason {
-  font-size: 15px;
-  line-height: 1.6;
-}
-.plan-reason strong {
-  margin-right: 4px;
-}
 /* 준비물: 우리 강아지 크기와 장소 순서별로 나눠 보여 준다. */
 .supplies {
   gap: 16px;
@@ -2061,9 +1964,6 @@ div.plan-bar .tag {
   font-weight: 700;
   letter-spacing: -0.03em;
 }
-.hour-source {
-  font-size: 12px;
-}
 .forecast-summary {
   color: var(--accent-ink);
   font-weight: 600;
@@ -2195,12 +2095,6 @@ div.plan-bar .tag {
   outline: 3px solid var(--accent);
   outline-offset: 1px;
 }
-.place-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
-}
 .slot h3,
 .pick h3 {
   font-size: 19px;
@@ -2224,7 +2118,7 @@ div.plan-bar .tag {
   color: var(--muted);
   font-size: 15px;
 }
-.place-title + .reason {
+.slot-place h3 + .reason {
   margin-top: 2px;
 }
 .slot .place-photo {
@@ -2237,21 +2131,11 @@ div.plan-bar .tag {
 }
 .slot-foot {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 4px 12px;
-  min-height: 28px;
+  justify-content: flex-end;
 }
 /* 바뀐 이유가 붙은 줄은 ‘되돌리기’의 포커스 표시와 닿지 않게 띄운다. */
 .slot-content:has(.change-reason) + .slot-foot {
   margin-top: 8px;
-}
-.slot-foot summary {
-  padding: 5px 0;
-  font-size: 13px;
-}
-.slot-foot summary + * {
-  margin: 0 0 6px;
 }
 .slot-foot > .actions {
   justify-content: flex-end;
@@ -3623,7 +3507,7 @@ button.place-filter {
     transform: translateY(125%);
   }
 }
-/* 23 · 홈 배경 글자와 들판: 걷는 방향과 반대로 산책 걸음만큼 천천히 흐른다. 끝과 처음이 이어진다.
+/* 23 · 홈 배경 글자: 걷는 방향과 반대로 산책 걸음만큼 천천히 흐른다. 끝과 처음이 이어진다.
    양식에 글을 적거나 키보드로 고르는 동안, 화면 밖에 있는 동안에는 멈춘다. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-letters {
@@ -3631,23 +3515,10 @@ button.place-filter {
       drift 60s linear infinite,
       appear var(--dur-4) var(--ease-out);
   }
-  /* 산책 장면의 무리는 오른쪽으로 걷는다. */
-  .walking .hero-letters {
-    animation-direction: reverse, normal;
-  }
-  .walk-field i {
-    animation: pass var(--time) linear infinite;
-  }
   .hero-letters.resting,
-  .walk-field.resting i,
   .home-hero:has(.hero-form :is(:focus-visible, [type='date'], [type='time']):focus-within)
-    :is(.hero-letters, .walk-field i) {
+    .hero-letters {
     animation-play-state: paused;
-  }
-}
-@keyframes pass {
-  to {
-    transform: translateX(calc(var(--tile) * -1));
   }
 }
 @keyframes drift {

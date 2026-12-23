@@ -7,7 +7,7 @@ defineProps({ course: { type: Object, required: true } })
 </script>
 <template>
   <article class="course-card">
-    <PlacePhoto :place="course.items[0].place" size="wide" :caption="false" />
+    <PlacePhoto :place="course.items[0].place" size="wide" />
     <div class="course-card-text">
       <p class="fine">{{ courseArea(course) }} · 직선 {{ distance(course.distance_m) }}</p>
       <h3>

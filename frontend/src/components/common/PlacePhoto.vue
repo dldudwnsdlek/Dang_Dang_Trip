@@ -9,8 +9,6 @@ const props = defineProps({
   size: { type: String, default: 'md' }, // banner · tall · wide · md · sm
   // 글자가 중심인 목록에서는 사진이 없을 때 종류 타일로 채우지 않는다.
   fallback: { type: Boolean, default: true },
-  // 코스 카드의 작은 표지에서는 출처를 화면 아래에 모아 둔 표시로 대신한다.
-  caption: { type: Boolean, default: true },
   tilt: Boolean,
 })
 const selected = ref(0)
@@ -87,7 +85,6 @@ function skipPhoto(url) {
         <span aria-hidden="true">›</span>
       </button>
     </div>
-    <figcaption v-if="caption && size !== 'sm'">사진 · {{ photo.credit }}</figcaption>
   </figure>
   <KindTile v-else-if="fallback" :kind="place.kind || 'unknown'" :size="size" />
 </template>

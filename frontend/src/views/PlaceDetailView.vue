@@ -90,7 +90,7 @@ onBeforeUnmount(course.cancel)
         <h2>{{ longDate(params.date) }} {{ params.time }}</h2>
         <p>
           <template v-if="params.area !== 'any'">요청 구역 {{ areas[params.area] }} · </template
-          >자료상 동반 구역 {{ areas[place.area] || '미확인' }}
+          >동반 구역 {{ areas[place.area] || '미확인' }}
         </p>
         <p>
           영업시간 {{ place.open_hours_raw || '미확인' }} · 휴무
